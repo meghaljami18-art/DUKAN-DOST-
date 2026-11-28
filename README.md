@@ -1,44 +1,58 @@
 # Dukaan Dost
 
-**A voice-first digital udhaar ledger for Indian kirana stores.**
+**A voice-first digital khata for Indian kirana stores.**
 
-Dukaan Dost helps shopkeepers record customer credit (udhaar), repayments, and outstanding balances through simple voice commands. It is designed around a practical principle:
+Dukaan Dost helps kirana shopkeepers record customer credit (udhaar), repayments, and outstanding balances using Telugu, Telugu-English (Tenglish), or English commands. It is built around one principle:
 
-> **Voice In, Private Visual Out** — speak to record a transaction, then review the details on screen before saving. Financial information is displayed rather than read aloud.
+> **Voice In, Private Visual Out.** Speak naturally, review the interpreted transaction on screen, and explicitly confirm before saving. Financial details are displayed rather than read aloud.
 
-## The problem
+> [!NOTE]
+> **Current prototype scope:** Dukaan Dost is a browser-based prototype. Ledger records are stored in the current browser's `localStorage`; there is no server-side ledger database, account authentication, or cross-device synchronization. Preloaded customers and transactions are illustrative demo data, not real shop records.
 
-Many small kirana stores still track customer credit in paper notebooks. During busy hours, writing every sale or repayment can interrupt the shopkeeper's work. Handwritten records can also be difficult to search and maintain.
+## Why Dukaan Dost?
 
-## The solution
+Paper khatas can be difficult to search and update while a shopkeeper is serving customers. Dukaan Dost explores a faster interaction: speak or type a command, resolve the intended customer, verify the amount, and save the entry.
 
-Dukaan Dost provides a simple, mobile-first ledger experience. A shopkeeper can use voice input to describe a credit transaction or repayment, review the interpreted details, and confirm the entry. Customer balances and transaction history can then be viewed in the app.
+## Features
 
-## Key product principles
+- **Voice and text input:** Use browser speech recognition where supported, or type a command and try built-in examples.
+- **Regional-language command parsing:** A built-in deterministic, rule-based parser recognizes supported Telugu-script, Tenglish, and English patterns. It runs in the browser and does not require an external AI API key.
+- **Customer disambiguation:** If a name matches multiple customer records, choose the correct account instead of silently selecting one.
+- **Review before saving:** Transaction drafts can be edited and show the previous and projected balance before confirmation.
+- **Udhaar and repayment tracking:** Record credit and repayments, view customer balances, and inspect transaction history.
+- **Repayment safeguards:** Invalid amounts and repayments greater than the customer's current due are rejected.
+- **Privacy masking:** Hide monetary amounts and/or customer details on screen. Sensitive details are also masked in relevant status messages and accessible labels.
+- **Customer management:** Add customers, search the ledger, and filter accounts by due or settled status.
+- **CSV export:** Export customer ledger data after explicitly revealing details when privacy masking is enabled.
+- **Responsive interface:** Designed for a practical mobile-first experience.
 
-- **Voice-first interaction:** reduce repetitive typing when recording transactions.
-- **Review before saving:** let the shopkeeper verify and correct the interpreted transaction.
-- **Private visual feedback:** show financial details on screen instead of speaking them aloud.
-- **Simple mobile experience:** prioritize clear controls and practical use on Android phones.
-- **No paid AI API required for the current parser:** voice commands are handled by a deterministic, rule-based parser; the project does not require a Gemini API key or external AI service.
+## How the voice workflow works
 
-## Technology stack
+1. **Speak or type** a supported command, for example: `Ramesh ki 500 rupees udhaar add cheyyi`.
+2. **Resolve the customer.** If more than one account matches, select the intended customer.
+3. **Review the draft.** Check the transaction type, amount, note, previous balance, and projected balance.
+4. **Confirm or cancel.** Only explicit confirmation writes the transaction to the local ledger.
+
+Balance queries, edits, and cancellations do not themselves create ledger transactions.
+
+## Technology
 
 | Area | Technology |
 |---|---|
-| Frontend | React 19, TypeScript |
-| Build tool | Vite 8 |
+| UI | React 19, TypeScript |
+| Build tooling | Vite 8 |
 | Styling | Tailwind CSS v4 |
-| Icons | Lucide React |
 | Animation | Motion |
-| Server | Node.js, Express |
-| Development runtime / package manager | Bun (lockfile: `bun.lock`) |
+| Icons | Lucide React |
+| Server | Node.js, Express 4 |
+| Browser persistence | `localStorage` |
+| Package manager / lockfile | Bun / `bun.lock` |
 
 ## Run locally
 
 ### Prerequisites
 
-- [Bun](https://bun.sh/) installed
+- [Bun](https://bun.sh/)
 - Git
 
 ### Setup
@@ -56,66 +70,77 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Command | Purpose |
 |---|---|
-| `bun run dev` | Start the development server |
+| `bun run dev` | Start the Express + Vite development server |
 | `bun run build` | Build the frontend and bundle the Express server |
-| `bun run start` | Start the production server (after building) |
-| `bun run lint` | Run the TypeScript check |
+| `bun run start` | Start the production server after building |
+| `bun run lint` | Run the TypeScript compiler check |
 | `bun run clean` | Remove generated build output |
 
 ## Run with Docker
 
-Docker Compose is also provided:
+Docker and Docker Compose configuration are included.
 
 ```bash
 docker compose up --build
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
-
-To stop the service:
+Open [http://localhost:3000](http://localhost:3000). Stop the service with:
 
 ```bash
 docker compose down
 ```
 
-## Environment configuration
+The Dockerized server serves the application; it does not turn browser `localStorage` into a shared server-side database.
 
-The current server supports one environment variable:
+## Data, privacy, and limitations
 
-| Variable | Description | Default |
-|---|---|---|
-| `PORT` | Port used by the Express server | `3000` |
+Understand these boundaries before using the prototype with real customer information:
 
-You can copy `.env.example` to `.env` if you want to set a different port.
+- **Local-only storage:** customer records, transactions, and privacy preferences are saved in the browser's `localStorage` on that device and browser.
+- **No cloud backup or sync:** records do not automatically move between devices or browsers. Clearing site data, changing browsers, or losing the device can make local records unavailable.
+- **Privacy mode is screen masking, not encryption:** it masks selected information in the interface. It does not encrypt browser storage or protect data from someone with access to the browser/device.
+- **CSV files are sensitive:** exported files contain customer information. The app requires details to be revealed before export; handle downloaded CSV files securely.
+- **Speech recognition depends on the browser:** microphone input requires browser support and permission. Speech recognition behavior, language accuracy, and network requirements depend on the browser implementation. Text input and sample commands are available as alternatives.
+- **Rule-based parsing, not an AI service:** the current parser uses deterministic matching rules. It is not a general-purpose language model and may not understand every dialect, phrase, or amount expression.
+- **Demo records are fictional examples:** preloaded names, phone numbers, balances, and transactions are illustrative. Use the reset action only when you intend to restore the sample dataset.
+- **No production account system:** the current Express API exposes a health-check endpoint; authentication, per-shopkeeper data isolation, a server database, and automated cloud backups are not implemented.
 
-## Data storage and privacy
+Do not treat the current prototype as a production accounting system or the sole copy of important financial records.
 
-**Current storage model:** ledger data is stored in the browser's local storage.
+## Project structure
 
-This means:
-- Data is local to the browser and device where it was entered.
-- It does not automatically synchronize between devices or browsers.
-- Clearing browser data or local storage can remove saved ledger records.
-- The current Express server exposes a health-check endpoint; it is not currently a cloud ledger database or authentication service.
+```text
+.
+├── src/
+│   ├── components/     # Voice desk, ledger, navigation, FAQ, and UI components
+│   ├── data/           # Illustrative demo data and product copy
+│   ├── utils/          # Ledger calculations, voice parsing, and privacy helpers
+│   ├── types/          # Shared TypeScript types
+│   ├── App.tsx         # Application state and page composition
+│   └── main.tsx        # React entry point
+├── server.ts           # Express server and Vite integration
+├── vite.config.ts
+├── Dockerfile
+├── docker-compose.yml
+└── package.json
+```
 
-For important records, do not treat the current prototype as a substitute for a backed-up production accounting system.
+For a deeper explanation of the current data flow and system boundaries, see [Architecture](docs/ARCHITECTURE.md).
 
-## Current scope and future improvements
+## Roadmap
 
-The repository currently provides the app experience and a rule-based voice-command parsing approach. Potential future improvements include:
+Potential next steps—not features currently provided by this repository:
 
-- Secure shopkeeper authentication and isolated shop accounts.
-- A server-side database with reliable backups and synchronization.
-- Exportable and printable transaction receipts.
-- Stronger multilingual and regional-language voice handling.
-- Automated tests for transaction parsing and ledger calculations.
-
-These are improvement areas, not claims that the features are already implemented.
+- Secure shopkeeper sign-in and isolated shop accounts.
+- Server-side database, synchronization, and backup/restore.
+- More extensive Telugu and regional speech coverage, including noisy-shop testing.
+- Automated end-to-end tests and continuous integration.
+- Safer operational controls for production use and customer-data retention.
 
 ## Contributing
 
-Contributions, bug reports, and practical suggestions are welcome. When proposing a change, please explain the user problem it solves and keep the shopkeeper workflow simple and reliable.
+Bug reports, accessibility improvements, parser examples, and practical feedback are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes.
 
 ## License
 
-No license is currently specified in this repository. Until a license is added, reuse and redistribution permissions should not be assumed.
+No license has been added yet. Until the repository includes an explicit license, do not assume that reuse, modification, or redistribution is permitted.
