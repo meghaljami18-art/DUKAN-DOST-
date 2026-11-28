@@ -22,6 +22,7 @@ Before submitting a change, run:
 
 ```bash
 bun run lint
+bun run test
 bun run build
 ```
 
