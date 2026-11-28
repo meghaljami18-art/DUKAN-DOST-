@@ -74,6 +74,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `bun run build` | Build the frontend and bundle the Express server |
 | `bun run start` | Start the production server after building |
 | `bun run lint` | Run the TypeScript compiler check |
+| `bun run test` | Run the utility test suites through `tsx` |
 | `bun run clean` | Remove generated build output |
 
 ## Run with Docker
