@@ -1,0 +1,6 @@
+{
+  "name": "Dukaan Dost",
+  "description": "Multilingual voice-first Udhaar ledger for Indian kirana stores. Speak in Telugu or Telugu-English, verify privately on screen, and confirm before saving.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}

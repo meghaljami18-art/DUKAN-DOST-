@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #FFF5EA;
+  --ink: #141217;
+  --tang: #FF6A13;
+  --tang-deep: #E2520A;
+  --lilac: #C6B0FF;
+  --lilac-soft: #ECE3FF;
+  --mint: #93EDC3;
+  --mint-soft: #DDFAEB;
+  --butter: #FFE15A;
+  --pink: #FF9CC5;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Gabarito', 'Noto Sans Telugu', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(a[href], button, [role="button"], [role="tab"], [role="link"], summary, label[for], select, [data-clickable]) {
+    cursor: pointer;
+  }
+
+  :where(button:disabled, select:disabled, input:disabled, textarea:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+}
+
+.kt-root {
+  --paper: #FFF5EA;
+  --ink: #141217;
+  --tang: #FF6A13;
+  --tang-deep: #E2520A;
+  --lilac: #C6B0FF;
+  --lilac-soft: #ECE3FF;
+  --mint: #93EDC3;
+  --mint-soft: #DDFAEB;
+  --butter: #FFE15A;
+  --pink: #FF9CC5;
+  font-family: 'Gabarito', 'Noto Sans Telugu', ui-sans-serif, system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.kt-display {
+  font-family: 'Bagel Fat One', 'Gabarito', 'Noto Sans Telugu', sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.kt-root ::selection {
+  background: var(--ink);
+  color: var(--butter);
+}
+
+.kt-root :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+.kt-sticker {
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+.kt-sticker-sm {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.kt-btn {
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s;
+}
+
+.kt-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--ink);
+}
+
+.kt-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.kt-wave {
+  animation: kt-wave var(--dur, 6s) linear infinite;
+  will-change: transform;
+}
+
+@keyframes kt-wave {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.kt-spin {
+  animation: kt-spin 16s linear infinite;
+}
+
+@keyframes kt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.kt-bob {
+  animation: kt-bob var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes kt-bob {
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(var(--tilt, 2deg));
+  }
+}
+
+.kt-rise {
+  animation: kt-rise var(--dur, 4s) ease-in var(--delay, 0s) infinite;
+}
+
+@keyframes kt-rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, -220px, 0);
+    opacity: 0;
+  }
+}
+
+.kt-digit {
+  transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1.04);
+  will-change: transform;
+}
+
+.kt-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 18%, transparent) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+.kt-screen {
+  container-type: inline-size;
+}
+
+.kt-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--ink) var(--pct), var(--paper) var(--pct));
+}
+
+.kt-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--tang);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kt-range::-moz-range-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--tang);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.kt-range:hover::-webkit-slider-thumb,
+.kt-range:active::-webkit-slider-thumb {
+  transform: scale(1.15) rotate(8deg);
+}
+
+.kt-range:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kt-wave,
+  .kt-spin,
+  .kt-bob,
+  .kt-rise {
+    animation: none !important;
+  }
+  .kt-digit {
+    transition: none !important;
+  }
+}
