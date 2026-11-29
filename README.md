@@ -26,6 +26,26 @@ Paper khatas can be difficult to search and update while a shopkeeper is serving
 - **CSV export:** Export customer ledger data after explicitly revealing details when privacy masking is enabled.
 - **Responsive interface:** Designed for a practical mobile-first experience.
 
+## Product Screenshots
+
+The following screens show the current browser prototype. All preloaded customer names, balances, and transactions are illustrative demo data.
+
+| Landing Page | Voice Desk |
+|---|---|
+| ![Dukaan Dost landing page](01-landing-page.png) | ![Voice Desk command parser](02-voice-desk.png) |
+
+| Customer Ledger | Credit Estimator |
+|---|---|
+| ![Customer ledger and balances](03-customer-ledger.png) | ![Illustrative credit estimator](04-credit-estimator.png) |
+
+| Demo Walkthrough | How It Works |
+|---|---|
+| ![Voice command demo walkthrough](05-demo-walkthrough.png) | ![How the workflow works](06-how-it-works.png) |
+
+| FAQ | Footer |
+|---|---|
+| ![Frequently asked questions](07-faq.png) | ![Dukaan Dost footer](08-footer.png) |
+
 ## How the voice workflow works
 
 1. **Speak or type** a supported command, for example: `Ramesh ki 500 rupees udhaar add cheyyi`.
